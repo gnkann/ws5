@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Library</title>
+<style>
+@media (max-width:600px){
+ table,tr,td{display:block;width:100%!important;box-sizing:border-box;}
+ img{max-width:100%;height:auto;}
+ .form-container,.list-container,.edit-form{width:auto;}
+}
+#block3 .form-container,#block3 .list-container,.edit-form{
+ margin-top:10px;padding:10px;border:1px solid #ccc;
+}
+#block1-outer,#block6{background:#d6e4ff;}
+#block2,#block4{background:#f6ede4;}
+#block5{background:#f1f9f2;}
+#block3{background:#fff;}
+</style>
+</head>
+
+<body>
+<table width="100%" border="1">
+<tr bgcolor="#d6e4ff">
+<td colspan="4" align="left" id="block1-outer">
+ <table width="100%">
+  <tr>
+   <td id="block1-x"></td>
+   <td width="10%" bgcolor="white" align="center"><h2>My Library</h2></td>
+   <td></td>
+   <td align="right">
+    <a href="detective.html">Детективи</a>&nbsp;
+    <a href="novel.html">Романи</a>
+    <a href="motivation.html">Саморозвиток</a>
+    <a href="poem.html">Вірші</a>
+   </td>
+  </tr>
+ </table>
+</td>
+</tr>
+
+<tr>
+<td bgcolor="#f6ede4" width="25%" rowspan="2" id="block2">
+ <img src="books.jpg" alt="Книги">
+</td>
+
+<td colspan="2" width="50%" align="center" id="block3-wrapper">
+ <div id="block3" style="min-height:150px;padding:10px;text-align:left;">
+  <p data-original-content="true">Література — це не просто слова, надруковані на папері. Це живий світ, де переплітаються історія, краса та людські долі. Вона дає нам можливість подорожувати в часі, відчути емоції людей минулих епох і зазирнути в майбутнє.<br><br>Історія літератури — це по суті історія людства. Від давньогрецьких міфів до сучасних романів, кожна епоха залишала свій слід, відображаючи цінності, проблеми та надії свого часу. Краса літератури в тому, що автор вміє перетворити звичайні слова на мистецтво, будь то поетичний рядок, що викликає сльози, чи опис, що дозволяє відчути запах весняного дощу.</p>
+ </div>
+
+ <div id="block5" style="background:#f1f9f2;padding:5px;margin-top:5px;text-align:center;">
+  <p data-original-content="true">Обирай свій жанр і починай читати!</p>
+ </div>
+</td>
+
+<td bgcolor="#f6ede4" width="25%" rowspan="3" id="block4">
+ <p data-original-content="true">Привіт, рада вітати Вас на своєму сайті!<br> Мене звати Аня, і цей сайт — збірка моїх улюблених книжок різних жанрів.<br><br>Я щиро сподіваюся, що ви також любите проводити час із книгою в руках. Запрошую вас долучитися до цієї спільноти книголюбів!</p>
+
+ <form id="uppercaseForm" style="margin-top:15px;padding:10px;border:1px solid #ccc;">
+  <label><input type="checkbox" id="uppercaseToggle"> Верхній регістр перших літер слів</label>
+ </form>
+</td>
+</tr>
+
+<tr></tr>
+
+<tr>
+<td colspan="3" bgcolor="#d6e4ff" align="right" id="block6">
+ <table width="100%">
+  <tr align="left">
+   <td id="block6-y"></td>
+   <td width="30%" bgcolor="white" align="center"><h3>Thank you for visiting my library >3</h3></td>
+   <td></td>
+   <td align="right">
+    Мої контакти:<br>
+    <a href="mailto:yagnyuk.anna-ip43@edu.kpi.ua">Send email</a>
+   </td>
+  </tr>
+ </table>
+</td>
+</tr>
+</table>
+
+<script>
+// === Ініціалізація ===
+const block1=document.getElementById('block1-outer');
+const block2=document.getElementById('block2');
+const block3=document.getElementById('block3');
+const block4=document.getElementById('block4');
+const block5=document.getElementById('block5');
+const block6=document.getElementById('block6');
+const uppercaseToggle=document.getElementById('uppercaseToggle');
+const init1=block1?.innerHTML||'', init6=block6?.innerHTML||'';
+
+// === Завдання 1 ===
+if(block1&&block6){block1.innerHTML=init6;block6.innerHTML=init1;}
+
+// === Завдання 2 ===
+(function(){
+ const side=7, apothem=4.817;
+ const area=0.5*5*side*apothem;
+ const p=document.createElement('p');
+ p.style.borderTop='1px solid #ccc';
+ p.innerHTML=`<strong>Площа п'ятикутника:</strong> ${area.toFixed(3)}`;
+ block3?.appendChild(p);
+})();
+
+// === Завдання 3 ===
+const COOKIE_NAME='trianglePossible';
+function setCookie(n,v,d){let e='';if(d){const t=new Date();t.setTime(t.getTime()+d*86400000);e='; expires='+t.toUTCString()}document.cookie=n+"="+(v||"")+e+"; path=/";}
+function getCookie(n){const e=n+"=",a=document.cookie.split(';');for(let c of a){c=c.trim();if(c.indexOf(e)==0)return c.substring(e.length)}return null;}
+function eraseCookie(n){document.cookie=n+'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';}
+
+const triFormHTML=`<div class='form-container'><h4>Перевірка трикутника</h4>
+<form id='triangleForm'>
+<label>A:<input id='sideA' type='number' min='0' step='0.01' required></label><br><br>
+<label>B:<input id='sideB' type='number' min='0' step='0.01' required></label><br><br>
+<label>C:<input id='sideC' type='number' min='0' step='0.01' required></label><br><br>
+<button>Перевірити</button></form></div>`;
+
+function handleTriangle(e){
+ e.preventDefault();
+ const a=+sideA.value,b=+sideB.value,c=+sideC.value;
+ if([a,b,c].some(x=>!x||x<=0))return alert('Некоректні значення');
+ const ok=a+b>c&&a+c>b&&b+c>a;
+ const msg=ok?`Можна побудувати трикутник (${a},${b},${c})`:`Неможливо побудувати трикутник (${a},${b},${c})`;
+ alert(msg); setCookie(COOKIE_NAME,encodeURIComponent(msg),1);
+}
+const cookie=getCookie(COOKIE_NAME);
+if(cookie){
+ block3.querySelector('.form-container')?.remove();
+ const decoded=decodeURIComponent(cookie);
+ if(confirm(decoded+'\n\nВидалити cookies?')){eraseCookie(COOKIE_NAME);if(confirm('Перезавантажити сторінку?'))location.reload();}
+}else{
+ block3.insertAdjacentHTML('beforeend',triFormHTML);
+ document.getElementById('triangleForm').addEventListener('submit',handleTriangle);
+}
+
+// === Завдання 4 ===
+const LS='uppercaseSetting';
+function toTitleCase(s){
+ return s.split(/(\s+)/).map(t=>{
+  if(t.trim()==='')return t;
+  const m=t.match(/^([^ \p{L}]*)(\p{L})([\s\S]*)$/u);
+  if(m)return m[1]+m[2].toUpperCase()+(m[3]||'').toLowerCase();
+  return t;
+ }).join('');
+}
+function initOrig(){
+ block4.querySelectorAll('p[data-original-content="true"]').forEach(p=>{
+  if(!p.hasAttribute('data-original-html'))p.setAttribute('data-original-html',p.innerHTML);
+ });
+}
+function applyUp(){
+ block4.querySelectorAll('p[data-original-content="true"]').forEach(p=>{
+  const o=p.dataset.originalHtml;if(!o)return;
+  p.innerHTML=o.split(/<br\s*\/?>/gi).map(t=>toTitleCase(t.trim())).join('<br>');
+ });
+}
+function removeUp(){
+ block4.querySelectorAll('p[data-original-content="true"]').forEach(p=>{
+  const o=p.dataset.originalHtml;if(o)p.innerHTML=o;
+ });
+}
+function handleUp(){
+ const ch=uppercaseToggle.checked;
+ localStorage.setItem(LS,ch?'true':'false');
+ if(ch)applyUp();else removeUp();
+}
+if(uppercaseToggle){
+ uppercaseToggle.addEventListener('blur',handleUp);
+ uppercaseToggle.addEventListener('change',()=>uppercaseToggle.dispatchEvent(new Event('blur')));
+}
+initOrig();
+if(localStorage.getItem(LS)==='true'){uppercaseToggle.checked=true;applyUp();}else{uppercaseToggle.checked=false;removeUp();}
+
+// === Завдання 5 ===
+const editable={1:block1,2:block2,3:block3,4:block4,5:block5,6:block6};
+if(block3){
+ let list='<div class="list-container"><h4>Редагування контейнерів</h4><ul id="editableList" style="list-style:none;padding:0;">';
+ for(const k in editable){if(editable[k])list+=`<li data-block-id="${k}" style="cursor:pointer;padding:5px;border-bottom:1px dashed #ccc;">Контейнер ${k}</li>`;}
+ list+='</ul></div>';block3.insertAdjacentHTML('beforeend',list);
+}
+function getText(b){const c=b.cloneNode(true);c.querySelectorAll('*').forEach(e=>e.remove());return c.textContent.trim();}
+function updateText(b,t){[...b.childNodes].forEach(n=>{if(n.nodeType===3)b.removeChild(n)});b.prepend(document.createTextNode(t));}
+document.getElementById('editableList')?.addEventListener('dblclick',e=>{
+ const li=e.target.closest('li');if(!li)return;
+ const id=li.dataset.blockId,blk=editable[id];if(!blk)return;
+ blk.querySelector('.edit-form')?.remove();
+ if(id==='2'&&blk.querySelector('img'))return alert('Блок 2 містить зображення.');
+ const cur=getText(blk),init=blk.dataset.initialText||cur;blk.dataset.initialText=init;
+ const key=`block${id}Text`;
+ const f=document.createElement('div');f.className='edit-form';
+ const ta=document.createElement('textarea');ta.style.width='95%';ta.style.minHeight='100px';ta.value=cur;
+ const save=document.createElement('button');save.textContent='Зберегти';save.onclick=()=>{localStorage.setItem(key,ta.value);updateText(blk,ta.value);f.remove();};
+ const del=document.createElement('button');del.textContent='Видалити';del.style.marginLeft='10px';del.onclick=()=>{localStorage.removeItem(key);
+ if(id==='1')blk.innerHTML=init1;else if(id==='6')blk.innerHTML=init6;
+ else if(id==='4'){const p=blk.querySelector('p[data-original-content="true"]');if(p&&p.dataset.originalHtml){p.innerHTML=p.dataset.originalHtml;const up=localStorage.getItem(LS)==='true';if(up)applyUp();}else location.reload();}
+ else updateText(blk,init);f.remove();};
+ f.append(ta,document.createElement('br'),save,del);blk.appendChild(f);
+});
+for(const k in editable){
+ const blk=editable[k];const txt=localStorage.getItem(`block${k}Text`);
+ if(blk&&txt&&k!=='1'&&k!=='6'){const p=blk.querySelector('p');if(p)p.innerHTML=txt;}
+}
+</script>
+</body>
+</html>
